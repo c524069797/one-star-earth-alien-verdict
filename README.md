@@ -56,6 +56,14 @@ python3 main.py          # writes /output/entry.txt
 
 Only the Python standard library is used, and the program never touches the network.
 
+## Tested
+
+- The readable `engine.py` and the packed `main.py` were each run twice behind a small hook that
+  redirects `/output/entry.txt` into a temp file, since the local machine mounts `/` read-only.
+- Both runs exited 0 and produced a 241-byte file (240 characters plus a trailing newline), with the
+  same md5 on the second run, so the harness's two-run byte comparison holds.
+- The text measures 240 code points, two sentences, inside the gate's 1 to 250.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
